@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    direction: rtl;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 220 9% 8%;
+        --card: 0 0% 100%;
+        --card-foreground: 220 9% 8%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 220 9% 8%;
+        --primary: 22 90% 55%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 9% 96%;
+        --secondary-foreground: 220 9% 8%;
+        --muted: 220 9% 96%;
+        --muted-foreground: 220 5% 45%;
+        --accent: 220 9% 96%;
+        --accent-foreground: 220 9% 8%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 220 9% 90%;
+        --input: 220 9% 90%;
+        --ring: 22 90% 55%;
+        --chart-1: 22 90% 55%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+    }
+
+    /* Dark theme — KUN navy (#0B1E2D) with orange accents */
+    .dark {
+        --background: 207 62% 11%;       /* #0B1E2D */
+        --foreground: 0 0% 100%;
+        --card: 207 50% 14%;             /* slightly lighter navy */
+        --card-foreground: 0 0% 100%;
+        --popover: 207 50% 14%;
+        --popover-foreground: 0 0% 100%;
+        --primary: 22 90% 55%;           /* orange brand */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 207 40% 18%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 207 40% 18%;
+        --muted-foreground: 210 10% 70%;
+        --accent: 207 40% 22%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 207 30% 22%;
+        --input: 207 30% 22%;
+        --ring: 22 90% 55%;
+    }
+
+    html, body {
+        transition: background-color 0.28s ease, color 0.28s ease;
+    }
+}
+
+/* =========================================================
+ * Admin panel — Light theme overrides
+ * Admin components were built with hardcoded "white/X" utilities
+ * (which assume a dark background). In light mode we remap them
+ * to theme-aware neutral tints so cards, borders, and muted text
+ * remain legible. Scoped to `.admin-scope` so the public site
+ * (always navy) is untouched.
+ * ========================================================= */
+html:not(.dark) .admin-scope {
+    --kun-surface-1: 220 14% 98%;
+    --kun-surface-2: 220 14% 96%;
+    --kun-surface-3: 220 14% 93%;
+    --kun-border-1: 220 13% 88%;
+    --kun-border-2: 220 13% 82%;
+    --kun-text-strong: 220 15% 12%;
+    --kun-text-muted: 220 9% 42%;
+    --kun-text-soft: 220 9% 55%;
+}
+
+html:not(.dark) .admin-scope .bg-white\/\[0\.02\],
+html:not(.dark) .admin-scope .bg-white\/\[0\.03\],
+html:not(.dark) .admin-scope .bg-white\/\[0\.04\],
+html:not(.dark) .admin-scope .bg-white\/5 {
+    background-color: hsl(var(--kun-surface-1)) !important;
+}
+html:not(.dark) .admin-scope .bg-white\/10,
+html:not(.dark) .admin-scope .bg-white\/90 {
+    background-color: hsl(var(--kun-surface-2)) !important;
+}
+
+html:not(.dark) .admin-scope .hover\:bg-white\/5:hover {
+    background-color: hsl(var(--kun-surface-2)) !important;
+}
+html:not(.dark) .admin-scope .hover\:bg-white\/10:hover {
+    background-color: hsl(var(--kun-surface-3)) !important;
+}
+
+html:not(.dark) .admin-scope .border-white\/\[0\.06\],
+html:not(.dark) .admin-scope .border-white\/10 {
+    border-color: hsl(var(--kun-border-1)) !important;
+}
+html:not(.dark) .admin-scope .hover\:border-white\/10:hover {
+    border-color: hsl(var(--kun-border-2)) !important;
+}
+
+html:not(.dark) .admin-scope .text-white,
+html:not(.dark) .admin-scope .text-white\/80,
+html:not(.dark) .admin-scope .text-white\/70 {
+    color: hsl(var(--kun-text-strong)) !important;
+}
+html:not(.dark) .admin-scope .text-white\/60,
+html:not(.dark) .admin-scope .text-white\/50,
+html:not(.dark) .admin-scope .text-white\/40 {
+    color: hsl(var(--kun-text-muted)) !important;
+}
+html:not(.dark) .admin-scope .text-white\/30 {
+    color: hsl(var(--kun-text-soft)) !important;
+}
+html:not(.dark) .admin-scope .placeholder\:text-white\/30::placeholder {
+    color: hsl(var(--kun-text-soft)) !important;
+}
+
+/* Preserve white text on brand-orange buttons */
+html:not(.dark) .admin-scope .bg-\[\#f47424\].text-white,
+html:not(.dark) .admin-scope .text-white.bg-\[\#f47424\],
+html:not(.dark) .admin-scope button.bg-\[\#f47424\],
+html:not(.dark) .admin-scope a.bg-\[\#f47424\] {
+    color: #fff !important;
+}
+
+/* Subtle shadow on cards for clear separation on white page bg */
+html:not(.dark) .admin-scope .rounded-2xl.border,
+html:not(.dark) .admin-scope .rounded-xl.border,
+html:not(.dark) .admin-scope .rounded-lg.border {
+    box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
