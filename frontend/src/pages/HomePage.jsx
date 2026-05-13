@@ -224,58 +224,69 @@ export default function HomePage() {
 
       {/* Services Overview */}
       {servicesActive && (
-      <section data-testid="services-section" className="services-section py-28 md:py-36 relative overflow-hidden">
-        <span ref={setBgRef(1)} className="section-bg-word section-bg-word--right" aria-hidden="true">{t("home.bg.services")}</span>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 mt-24 md:mt-28">
-            {services.map((s, i) => (
-              <Link
-                key={s.path}
-                to={s.path}
-                data-testid={`service-card-${i}`}
-                className="service-card group relative overflow-hidden rounded-[20px] p-9 md:p-10 bg-white border border-gray-100/80"
-              >
-                {/* Full-card hover logo background */}
-                <div className="service-hover-bg absolute inset-0 z-[1] flex items-center justify-center pointer-events-none">
-                  <img
-                    src={s.logo}
-                    alt=""
-                    className="w-[70%] h-[70%] object-contain"
-                    draggable={false}
-                  />
-                </div>
+  <section data-testid="services-section" className="services-section py-28 md:py-36 relative overflow-hidden">
+    <span ref={setBgRef(1)} className="section-bg-word section-bg-word--right" aria-hidden="true">{t("home.bg.services")}</span>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 mt-24 md:mt-28">
+        {services.map((s, i) => {
+          const externalLinks = [
+            "https://kunws.com/services",
+            "https://kunws.com/business",
+            "https://kunws.com/pod",
+          ];
+          const href = externalLinks[i] || s.path;
 
-                {/* Default small logo */}
-                <div className="service-logo-wrap relative z-10 w-[80px] h-[80px] rounded-[16px] bg-[#f9f9f9] border border-gray-100/60 flex items-center justify-center mb-8">
-                  <img
-                    src={s.logo}
-                    alt={s.title}
-                    className="w-[48px] h-[48px] object-contain"
-                    draggable={false}
-                  />
-                </div>
+          return (
+            <a
+              key={i}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={`service-card-${i}`}
+              className="service-card group relative overflow-hidden rounded-[20px] p-9 md:p-10 bg-white border border-gray-100/80 block no-underline"
+            >
+              {/* Full-card hover logo background */}
+              <div className="service-hover-bg absolute inset-0 z-[1] flex items-center justify-center pointer-events-none">
+                <img
+                  src={s.logo}
+                  alt=""
+                  className="w-[70%] h-[70%] object-contain"
+                  draggable={false}
+                />
+              </div>
 
-                {/* Text content */}
-                <div className="service-card-text relative z-10">
-                  <h3 className="text-[1.4rem] font-bold text-gray-900 mb-3.5 tracking-tight leading-tight">{s.title}</h3>
-                  <p className="text-gray-400 text-[0.9rem] leading-[1.8] mb-7">{s.desc}</p>
-                </div>
+              {/* Default small logo */}
+              <div className="service-logo-wrap relative z-10 w-[80px] h-[80px] rounded-[16px] bg-[#f9f9f9] border border-gray-100/60 flex items-center justify-center mb-8">
+                <img
+                  src={s.logo}
+                  alt={s.title}
+                  className="w-[48px] h-[48px] object-contain"
+                  draggable={false}
+                />
+              </div>
 
-                {/* CTA */}
-                <span className="service-cta relative z-10 inline-flex items-center gap-1.5 text-[#f47424] font-semibold text-[0.85rem]">
-                  <span className="service-cta-text">{t("home.discover_more")}</span>
-                  <ArrowCta size={15} className="service-cta-arrow" />
-                </span>
+              {/* Text content */}
+              <div className="service-card-text relative z-10">
+                <h3 className="text-[1.4rem] font-bold text-gray-900 mb-3.5 tracking-tight leading-tight">{s.title}</h3>
+                <p className="text-gray-400 text-[0.9rem] leading-[1.8] mb-7">{s.desc}</p>
+              </div>
 
-                {/* Bottom accent line */}
-                <div className="service-accent-line absolute bottom-0 start-0 h-[3px] bg-gradient-to-r from-[#f47424] to-[#f4942f] w-0 z-10" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-      )}
+              {/* CTA */}
+              <span className="service-cta relative z-10 inline-flex items-center gap-1.5 text-[#f47424] font-semibold text-[0.85rem] group-hover:gap-2.5 transition-all duration-300">
+                <span className="service-cta-text">{t("home.discover_more")}</span>
+                <ArrowCta size={15} className="service-cta-arrow transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+
+              {/* Bottom accent line */}
+              <div className="service-accent-line absolute bottom-0 start-0 h-[3px] bg-gradient-to-r from-[#f47424] to-[#f4942f] w-0 z-10" />
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}
 
       {/* Why KUN */}
       {whyActive && (
